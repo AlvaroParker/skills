@@ -7,6 +7,8 @@ description: Generate a concise, well-structured PR title and description for th
 
 Generate a clear, concise pull request title and description by analyzing the diff between the current branch and the target branch. Follow one of the exact formats below; do not add fields or sections.
 
+The format is the same on every Git host. "PR" here also covers GitLab merge requests and the pull requests of Gitea, Forgejo, Bitbucket, and other forges.
+
 ## Inputs
 
 - **Target branch** (required): the branch this PR will merge into. The user supplies this (e.g., `main`, `develop`). If the user doesn't specify, ask them.
@@ -78,22 +80,22 @@ Common types:
 - `style` — formatting, whitespace (no logic change)
 - `test` — adding or updating tests
 
-Use the smallest clear scope that describes the primary area affected by the PR, usually a domain, module, route, or subsystem such as `auth`, `gestor`, `api`, `selected-term`, `prisma`, or `docs`. If the PR touches multiple areas, choose the single scope that best explains the main purpose of the branch instead of listing several scopes.
+Use the smallest clear scope that describes the primary area affected by the PR, usually a domain, module, route, or subsystem such as `auth`, `api`, `billing`, `db`, `ui`, or `docs`. Prefer scopes already used in the repository's commit history when they fit. If the PR touches multiple areas, choose the single scope that best explains the main purpose of the branch instead of listing several scopes.
 
 The description after the colon uses **imperative mood** (e.g., `feat(auth): add Entra issuer validation`, not `feat(auth): added Entra issuer validation`). Think of it as completing the sentence "This PR will...".
 
 Good title examples:
 
-- `feat(gestor): add selected term switcher`
+- `feat(settings): add theme switcher`
 - `fix(auth): handle expired session redirects`
-- `perf(api): reduce duplicate defense queries`
-- `refactor(prisma): split committee lookup helpers`
+- `perf(api): reduce duplicate user queries`
+- `refactor(db): split account lookup helpers`
 
 Bad title examples:
 
-- `feat: add selected term switcher` - missing scope
-- `feat(gestor): added selected term switcher` - not imperative
-- `improve(gestor): selected term switcher` - vague type and no verb
+- `feat: add theme switcher` - missing scope
+- `feat(settings): added theme switcher` - not imperative
+- `improve(settings): theme switcher` - vague type and no verb
 
 Keep the full title under 70 characters.
 
@@ -106,8 +108,8 @@ Good examples:
 - Added utility function for parsing query parameters
 - Removed deprecated authentication middleware
 - Updated user creation endpoint to validate email format
-- Fixed null pointer exception in defense scheduler
-- Implemented committee assignment logic
+- Fixed null pointer exception in job scheduler
+- Implemented team assignment logic
 
 Bad examples (don't do these):
 
@@ -122,7 +124,7 @@ Bad examples (don't do these):
 - Group related changes into a single entry when they serve the same purpose.
 - Order entries by importance or logical flow, not by commit order.
 - Leave out trivial changes (formatting, import reordering) unless they are the point of the PR.
-- Keep entries factual and specific. "Improved code" is useless; "Refactored defense validation into separate module" is helpful.
+- Keep entries factual and specific. "Improved code" is useless; "Refactored input validation into separate module" is helpful.
 
 ## Output
 

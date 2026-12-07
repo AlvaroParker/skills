@@ -23,9 +23,22 @@ $work-on-feature --base develop Implement email notifications
 1. Read applicable repository instructions and inspect Git status, remotes, existing branches, and worktrees.
 2. Understand the intended behavior and the checks needed to verify it.
 3. Locate and read the repository's `pr-description` skill, or an available personal copy when the repository has none. Supply the selected base as its target branch so the user does not need to repeat it.
-4. Determine the hosting service from `origin` and use its available authenticated tools, CLI, or API for the PR. Do not assume every repository is on GitHub.
+4. Determine the hosting service (forge) from the `origin` URL and use its available authenticated tools, CLI, or API for the PR. Do not assume every repository is on GitHub. See [Forge support](#forge-support).
 
-An issue is not a prerequisite. Do not create an issue or post issue comments merely because this skill was invoked. When the user explicitly asks to open an issue for a PR, use the repository's native Gitea issues and include the PR link in the issue. Do not add an extra issue section to the PR description.
+An issue is not a prerequisite. Do not create an issue or post issue comments merely because this skill was invoked. When the user explicitly asks to open an issue for a PR, use the forge's native issue tracker and include the PR link in the issue. Do not add an extra issue section to the PR description.
+
+## Forge support
+
+"PR" in this skill means the forge's equivalent: a pull request on GitHub, Gitea, Forgejo, and Bitbucket, or a merge request on GitLab.
+
+1. Identify the forge from the `origin` host. Self-hosted instances often use custom domains, so when the host name is not conclusive, check which configured CLI is logged in to that host or probe the instance's API (for example `/api/v1/version` for Gitea and Forgejo, `/api/v4/version` for GitLab).
+2. Prefer tools in this order: dedicated forge tools provided by the agent environment, then the forge's official CLI, then its REST API with existing credentials. Common CLIs:
+   - GitHub: `gh pr create`, `gh pr view`
+   - GitLab: `glab mr create`, `glab mr view`
+   - Gitea: `tea pulls create`, `tea pulls`
+   - Forgejo: `fj` or `tea`, or the Gitea-compatible API
+3. Check that the CLI is installed and authenticated for the `origin` host before using it. Do not install tools or request new credentials without telling the user what is needed.
+4. If no authenticated route is available, push the branch, report the blocker, and give the user the generated title and body with the forge's compare or new-PR URL so they can open it manually.
 
 ## Create the worktree and branch
 
