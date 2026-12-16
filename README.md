@@ -12,6 +12,9 @@ Skills here are repository agnostic and Git-forge agnostic: they work the same i
 | [`work-on-feature`](skills/work-on-feature/SKILL.md) | Implements and verifies a feature in a new worktree, delegates when useful and opens a PR for manual merge. Explicit invocation only. |
 | [`setup-repo-settings`](skills/setup-repo-settings/SKILL.md) | Applies standard merge settings and default-branch protection on any forge. Explicit invocation only. |
 
+> [!WARNING]
+> `setup-repo-settings` can weaken existing branch protections. By default, it sets required approvals to zero and turns off requirements for signed commits and resolved review conversations.
+
 ## Layout
 
 ```text
@@ -45,3 +48,7 @@ done
 ```
 
 Run it from the repository root. For `work-on-feature`, install both `pr-description` and `work-on-feature`. Pull this repository to update every symlinked skill.
+
+## License
+
+This collection is licensed under the [MIT License](LICENSE).
