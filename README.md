@@ -9,7 +9,7 @@ Skills here are repository agnostic and Git-forge agnostic: they work the same i
 | Skill | What it does |
 |---|---|
 | [`pr-description`](skills/pr-description/SKILL.md) | Writes a PR title and release notes for the current branch. |
-| [`work-on-feature`](skills/work-on-feature/SKILL.md) | Implements a feature in a new worktree and branch, then opens a PR. Explicit invocation only. |
+| [`work-on-feature`](skills/work-on-feature/SKILL.md) | Implements and verifies a feature in a new worktree, delegates when useful and opens a PR for manual merge. Explicit invocation only. |
 | [`setup-repo-settings`](skills/setup-repo-settings/SKILL.md) | Applies standard merge settings and default-branch protection on any forge. Explicit invocation only. |
 
 ## Layout
@@ -44,4 +44,4 @@ for dir in ~/.agents/skills ~/.claude/skills; do
 done
 ```
 
-Run it from the repository root. Pull this repository to update every installed skill.
+Run it from the repository root. For `work-on-feature`, install both `pr-description` and `work-on-feature`. Pull this repository to update every symlinked skill.

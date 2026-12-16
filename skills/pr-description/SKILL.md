@@ -11,13 +11,20 @@ The format is the same on every Git host. "PR" here also covers GitLab merge req
 
 ## Inputs
 
-- **Target branch** (required): the branch this PR will merge into. The user supplies this (e.g., `main`, `develop`). If the user doesn't specify, ask them.
+- The **target branch** is the destination name on the forge, such as `main` or `develop`. Use the request, calling workflow or existing PR to identify it. Ask if the target is unclear.
+- The **comparison base** is the Git commit used to describe the change. If the caller supplies a commit or ref for that target, resolve it once to a commit ID.
+
+Without a supplied base, resolve `refs/heads/<target>` locally only for a repository with no remotes or an explicitly local comparison. Otherwise identify the destination remote, which may differ from the push remote in a fork. Run `git fetch <remote> refs/heads/<target>`. Only if it succeeds, immediately capture the commit ID with `git rev-parse --verify 'FETCH_HEAD^{commit}'`.
+
+If the destination is ambiguous or the comparison fails, stop and explain what is missing. Never silently substitute a same-named local branch or a different target.
 
 ## How to gather context
 
-1. Run `git log <target-branch>..HEAD --oneline` to see the list of commits on this branch.
-2. Run `git diff <target-branch>...HEAD` to see the full diff.
-3. If the diff is very large, also run `git diff <target-branch>...HEAD --stat` to get a high-level overview of files changed, and read individual files as needed to understand the changes.
+Use the same comparison commit for `<base>` throughout.
+
+1. Run `git log --oneline <base>..HEAD` to see the commits unique to this branch.
+2. Run `git diff <base>...HEAD` to see the changes since the common ancestor.
+3. For a large diff, use `git diff --stat <base>...HEAD` for an overview and inspect individual files as needed.
 
 ## Deciding the format
 
