@@ -22,17 +22,17 @@ $work-on-feature --base develop Implement email notifications
 ## Establish context
 
 1. Read applicable repository instructions and inspect Git status, remotes, existing branches, and worktrees.
-2. Read the repository's `pr-description` skill, falling back to a personal copy. Supply the selected base as its target.
+2. Read the repository's `pr-description` skill, falling back to a personal copy.
 3. Identify the forge from `origin` and configured clients, including on custom hosts. Prefer a dedicated integration, then an installed CLI or API authenticated for that host. Explain any missing access or tooling before requesting credentials or installing anything.
 
 PR covers GitHub, Gitea, Forgejo, Bitbucket, Azure Repos and GitLab (merge request). Only create issues or post comments when explicitly requested. If asked to open an issue, link the PR from the forge's issue tracker.
 
 ## Create the worktree and branch
 
-1. Fetch the selected base from `origin` and verify that the remote branch exists. Use the freshly fetched remote commit, not a potentially stale local branch. Do not silently substitute another base when fetching or resolving it fails.
+1. Fetch the selected branch from `origin` and record the fetched commit ID as the comparison base. Never substitute a local branch or another base if the fetch or resolution fails.
 2. Follow branch naming conventions or use `feat/<feature-slug>`. Check local and remote names and append a numeric suffix to avoid collisions.
 3. Use the repository's established worktree directory. If there is none, use `<primary-checkout-parent>/worktrees/<repository-name>-<feature-slug>`, locating the primary checkout through `git worktree list`. Choose an unused path, adding a numeric suffix if needed.
-4. Create the new branch and worktree from the selected remote commit. Perform all edits, checks, and commits inside that worktree, following its applicable instructions. Preserve the original checkout and its uncommitted changes.
+4. Create the new branch and worktree at the recorded commit. Perform all edits, checks, and commits inside that worktree, following its applicable instructions. Preserve the original checkout and its uncommitted changes.
 
 On resumption, reuse this task's worktree, branch and matching PR. Check their current state before continuing. If another push could trigger an automatic merge, stop before pushing and flag it.
 
@@ -58,7 +58,7 @@ Handle straightforward or tightly coupled changes yourself. When parallel work, 
 
 1. Verify the integrated behavior against each expected outcome, including consequential failure paths. Use the closest safe observation available. Exercise the UI in an isolated browser, call the API and check persisted state, or compare equivalent benchmark runs as appropriate. Use isolated data and respect permissions. If a tool is missing, try another way to observe the same outcome.
 2. Run the repository's checks with dependencies matching the worktree's lockfiles. Compare failures with the base when needed. A build or mocked test alone cannot establish runtime behavior.
-3. Review commits and the complete diff against the selected base. Inspect uncommitted and untracked files too. For consequential risks that tests may miss, such as a migration breaking existing clients, seek an [independent review](references/delegation-and-review.md) when available, even if you implemented the change alone.
+3. On resumption or after integrating newer base changes, refresh the comparison commit from the same branch on `origin`. Review commits and the complete diff against that commit. Inspect uncommitted and untracked files too. For consequential risks that tests may miss, such as a migration breaking existing clients, seek an [independent review](references/delegation-and-review.md) when available, even if you implemented the change alone.
 4. Check findings against the request and code. Fix confirmed defects, repeat affected checks and commit corrections. Verify the final revision and clean status without discarding unrelated work.
 5. Respect the checks and reviews the user or repository requires before each step. Try to resolve blocked verification. If a prerequisite or material verification gap remains, stop before that step, retain local commits and explain what passed and what would unblock it. Get explicit permission to proceed with the gap, even for a draft.
 
@@ -67,7 +67,7 @@ Some checks run only on a pushed branch or an open PR. Take the authorized step 
 ## Push and open the PR
 
 1. Once pre-push checks pass, explicitly push only the feature branch to `origin` with upstream tracking. Never push to the base or force-push.
-2. Use `pr-description` to generate the title and body from the final commits and diff against the selected base. Follow its exact simple or complex format without extra fields, sections, checklists, or footers.
+2. Give `pr-description` the selected branch name as the PR target and the commit ID used for final review as the comparison base. Generate the title and body in its exact simple or complex format without extra fields, sections, checklists, or footers.
 3. Open a regular PR into the selected base with separate title and body fields. If PR access is unavailable after pushing, provide the generated title, body and compare or new-PR URL.
 4. Read back the saved PR. Verify the base, head branch and commit, exact title and body, open state and manual merge status. Report any discrepancy.
 
