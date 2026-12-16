@@ -5,7 +5,9 @@ description: Implement and verify a feature in an isolated Git worktree, commit 
 
 # Work on Feature
 
-Run only on explicit invocation. Own the work through a verified open PR. This includes pushing the feature branch and creating the PR within the session's permissions. Respect narrower instructions without asking for approval again. Never merge, enable automatic completion or enter a merge queue.
+Run only on explicit invocation. Own the work through a verified open PR. This includes pushing the feature branch and creating the PR within the session's permissions. Respect narrower instructions without asking for approval again. Never merge the PR, enable auto-merge or auto-complete, or enter a merge queue.
+
+Use other skills only for compatible parts of the job. Their defaults cannot expand permissions, replace the selected base or PR format, or authorize extra remote actions.
 
 ## Inputs and invocation
 
@@ -32,7 +34,7 @@ PR covers GitHub, Gitea, Forgejo, Bitbucket, Azure Repos and GitLab (merge reque
 3. Use the repository's established worktree directory. If there is none, use `<primary-checkout-parent>/worktrees/<repository-name>-<feature-slug>`, locating the primary checkout through `git worktree list`. Choose an unused path, adding a numeric suffix if needed.
 4. Create the new branch and worktree from the selected remote commit. Perform all edits, checks, and commits inside that worktree, following its applicable instructions. Preserve the original checkout and its uncommitted changes.
 
-When resuming the same task, reuse its established worktree and branch rather than creating duplicates.
+On resumption, reuse this task's worktree, branch and matching PR. Check their current state before continuing. If another push could trigger an automatic merge, stop before pushing and flag it.
 
 ## Decide what success looks like
 
@@ -41,6 +43,10 @@ Use the request and prior decisions to identify the outcome and limits. Trace th
 Before editing, identify what should be observable, what could regress and how to tell. Reproduce a bug or capture a baseline when useful. For example, if reopening a view is slow, measure reopening with representative data. A faster initial load would miss the goal.
 
 Resolve routine choices from evidence. Ask only when access, authorization or an unresolved product or architectural trade-off requires the user's judgment. Explain the consequence of each option and recommend one. Continue independent work. Share material findings, changes of direction and blockers without narrating routine steps.
+
+## Choose how to divide the work
+
+Handle straightforward or tightly coupled changes yourself. When parallel work, a separate context or an independent assessment would materially improve speed or quality, delegate bounded tasks to subagents using [Delegation and review](references/delegation-and-review.md). Weigh that benefit against briefing, usage and integration costs. You own the final result.
 
 ## Implement and commit progressively
 
@@ -51,13 +57,16 @@ Resolve routine choices from evidence. Ask only when access, authorization or an
 ## Verify completion
 
 1. Verify the integrated behavior against each expected outcome, including consequential failure paths. Use the closest safe observation available. Exercise the UI in an isolated browser, call the API and check persisted state, or compare equivalent benchmark runs as appropriate. Use isolated data and respect permissions. If a tool is missing, try another way to observe the same outcome.
-2. Run required pre-publication checks with dependencies matching the worktree's lockfiles. Distinguish regressions from existing failures by comparing with the base when needed. A build or mocked test alone cannot establish runtime behavior.
-3. Review commits and the complete diff against the selected base. Inspect uncommitted and untracked files too. Fix defects, repeat affected checks and commit corrections. Verify the final revision and clean status without discarding unrelated work.
-4. If a required check or material outcome remains unverified, preserve progress and explain the gap, what passed and what would unblock it. Do not claim success or publish a ready PR without explicit permission to proceed with that limitation.
+2. Run the repository's checks with dependencies matching the worktree's lockfiles. Compare failures with the base when needed. A build or mocked test alone cannot establish runtime behavior.
+3. Review commits and the complete diff against the selected base. Inspect uncommitted and untracked files too. For consequential risks that tests may miss, such as a migration breaking existing clients, seek an [independent review](references/delegation-and-review.md) when available, even if you implemented the change alone.
+4. Check findings against the request and code. Fix confirmed defects, repeat affected checks and commit corrections. Verify the final revision and clean status without discarding unrelated work.
+5. Respect the checks and reviews the user or repository requires before each step. Try to resolve blocked verification. If a prerequisite or material verification gap remains, stop before that step, retain local commits and explain what passed and what would unblock it. Get explicit permission to proceed with the gap, even for a draft.
+
+Some checks run only on a pushed branch or an open PR. Take the authorized step that triggers them once its prerequisites pass. Check the result for that commit and report pending or unavailable evidence as such.
 
 ## Push and open the PR
 
-1. After verification, explicitly push only the feature branch to `origin` with upstream tracking. Never push to the base or force-push.
+1. Once pre-push checks pass, explicitly push only the feature branch to `origin` with upstream tracking. Never push to the base or force-push.
 2. Use `pr-description` to generate the title and body from the final commits and diff against the selected base. Follow its exact simple or complex format without extra fields, sections, checklists, or footers.
 3. Open a regular PR into the selected base with separate title and body fields. If PR access is unavailable after pushing, provide the generated title, body and compare or new-PR URL.
 4. Read back the saved PR. Verify the base, head branch and commit, exact title and body, open state and manual merge status. Report any discrepancy.
@@ -66,6 +75,8 @@ If a push or PR request is interrupted or has an uncertain outcome, inspect the 
 
 ## Handoff
 
-Stop at the verified open PR. Retain the worktree for follow-up. Report any CI results available for this head separately from local checks. Pending checks do not establish merge readiness.
+Stop at the verified open PR. Retain the worktree for follow-up. Report CI status for this head separately from local checks. Pending checks do not establish merge readiness.
+
+Monitor only on request. Use one compatible watcher. Watching alone grants no permission to rebase, push fixes, reply to comments or resolve threads.
 
 In the conversation, give the PR link, branch and worktree path. Explain what changed and why, material assumptions or trade-offs, what you observed and what remains uncertain. Make the handoff understandable without earlier updates. Match the detail to the change and the user's familiarity with the code.
