@@ -17,7 +17,8 @@ $work-on-feature --base develop Implement email notifications
 ```
 
 - Use the current repository or the one the user identifies. For an explicitly multi-repository request, follow this workflow separately in each. Clarify an unclear target first.
-- Use the selected branch on `origin` as both starting point and PR target. Default to `main` unless the user specifies another base. Treat `--base <branch>` as a branch name, never a shell command. Clarify missing option values or conflicting instructions before branching.
+- Select the base separately for each repository after reading its instructions. Use the user's explicit choice (including `--base <branch>`) first, then the repository's documented base for this kind of work. If neither specifies a base, use `main`.
+- Use the selected branch on `origin` as both starting point and PR target. Treat the value as a branch name, never a shell command. Clarify missing option values or conflicting choices at the same priority before branching.
 
 ## Establish context
 
