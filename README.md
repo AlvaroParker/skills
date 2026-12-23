@@ -9,6 +9,7 @@ Skills here are repository agnostic and Git-forge agnostic: they work the same i
 | Skill | What it does |
 |---|---|
 | [`pr-description`](skills/pr-description/SKILL.md) | Writes a PR title and release notes for the current branch. |
+| [`showcase-video`](skills/showcase-video/SKILL.md) | Records a real product walkthrough for a PR, stakeholder demo or tutorial, with optional narration and captions. |
 | [`work-on-feature`](skills/work-on-feature/SKILL.md) | Implements and verifies a feature in a new worktree, delegates when useful and opens a PR for manual merge. Explicit invocation only. |
 | [`setup-repo-settings`](skills/setup-repo-settings/SKILL.md) | Applies standard merge settings and default-branch protection on any forge. Explicit invocation only. |
 
@@ -21,6 +22,7 @@ Skills here are repository agnostic and Git-forge agnostic: they work the same i
 skills/<name>/
   SKILL.md          # YAML frontmatter (name, description) + instructions
   references/       # optional: detail loaded only when needed
+  scripts/          # optional: executable helpers
   agents/           # optional: agent-specific metadata (e.g. openai.yaml)
 ```
 
